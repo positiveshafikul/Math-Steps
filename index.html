@@ -203,7 +203,7 @@ function renderProblem(p){
     info("q","?","প্রশ্নের ব্যাখ্যা ও ধাপ",function(w){
       if(p.explain){var a=mk("div");a.innerHTML=p.explain;w.appendChild(a)}
       if(plan.length){
-        txt(w,"sm-h","কাজ হবে এই ধাপে");
+        txt(w,"sm-h","ধাপসমূহ");
         var ol=mk("ol");
         plan.forEach(function(t){var li=mk("li");li.appendChild(document.createTextNode(t));ol.appendChild(li)});
         w.appendChild(ol);
