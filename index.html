@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <title>ম্যাথ ধাপ ব্যাখ্যা</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b3fb0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ম্যাথ ধাপ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf8f4;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e5e1d8;--acc:#2f6fed;--accbg:#e8f0ff;--ok:#0f7b4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -24,10 +33,10 @@ h1{font-size:1.35rem;margin:4px 0 2px}
 .step.open{border-color:var(--acc)}
 .row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);font-size:.8rem;display:grid;place-items:center;font-weight:600}
-.m{font-size:calc(1.1rem * var(--mz,1));font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;min-width:0;padding:4px 0;display:block}
+.m{line-height:1.7;font-size:1.1rem;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;padding:4px 0;min-width:0}
 .chev{color:var(--mute);transition:transform .2s;font-size:1.2rem}
 .step.open .chev{transform:rotate(90deg)}
-.why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:calc(.95rem * var(--wz,1));border-top:1px dashed var(--line)}
+.why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:.95rem;border-top:1px dashed var(--line)}
 .step.open .why{display:block}
 .why b{color:var(--acc)}
 .controls{display:flex;gap:8px;margin-bottom:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -42,35 +51,50 @@ h1{font-size:1.35rem;margin:4px 0 2px}
 sup{font-size:0.72em;line-height:0}
 sub{font-size:0.72em;line-height:0}
 
+.lim{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.1;vertical-align:middle;margin:0 2px;text-align:left}
 .chapters{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;font:inherit;font-size:.9rem;cursor:pointer;font-weight:500}
 .chip.on{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
 .note{color:var(--mute);font-size:.85rem;margin:8px 0}
 .err{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
-.sum{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;margin:14px 0 8px}
-.sum h3{font-size:.95rem;margin:12px 0 4px;color:var(--acc)}
-.sum h3:first-child{margin-top:0}
-.sum ol{margin:0;padding-left:20px;font-size:calc(.95rem * var(--wz,1))}
-.sum p{margin:0;font-size:calc(.95rem * var(--wz,1))}
-.sum .go{display:inline-block;margin:3px 6px 3px 0;padding:3px 10px;border:1px solid var(--acc);border-radius:99px;background:var(--accbg);color:var(--acc);font:inherit;font-size:.85rem;cursor:pointer}
-.sum .sim{font-size:calc(.92rem * var(--wz,1));margin:2px 0}
-.zoom{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
-.zoom .zg{display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:2px 4px;font-size:.82rem;color:var(--mute)}
-.zoom .zg span{padding:0 4px}
-.zoom .zb{border:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;padding:3px 10px;cursor:pointer;border-radius:6px}
-.zoom .zb:active{background:var(--accbg)}
+
+.info .lbl{flex:1;font-weight:600;font-size:1rem}
+.info .n.q{background:#fff3d6;color:#a86a00}
+.info .n.sy{background:#e6f6ec;color:var(--ok)}
+.info .n.sm{background:#efe7ff;color:#6a3fc2}
+.info .why{padding:12px 14px 14px}
+.info.step{border-style:dashed}
+.info.step.open{border-style:solid}
+.sy-row{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dotted var(--line)}
+.sy-row:last-child{border-bottom:0}
+.sy-s{flex:none;min-width:84px;max-width:42%;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.05rem;color:var(--acc);font-weight:600}
+.sy-m{flex:1;min-width:0}
+.sm-h{font-weight:600;color:var(--acc);margin:10px 0 4px}
+.sm-h:first-child{margin-top:0}
+.why ol,.why ul{margin:4px 0;padding-left:20px}
+
+.hint{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--accbg);color:var(--acc);font-size:.88em}
+/* ওপেনিং স্ক্রিন */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#4a4ec9 0%,#2e2f96 55%,#1f2066 100%);color:#fff;transition:opacity .5s ease,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash img{width:min(44vw,200px);height:auto;border-radius:22%;box-shadow:0 18px 50px rgba(0,0,0,.4);animation:sp-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+#splash h2{margin:0;font-size:1.5rem;font-weight:600;animation:sp-up .6s .25s ease both}
+#splash p{margin:0;font-size:.95rem;opacity:.8;animation:sp-up .6s .4s ease both}
+#splash .bar{width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:10px}
+#splash .bar i{display:block;height:100%;width:40%;border-radius:4px;background:#fff;animation:sp-load 1.1s ease-in-out infinite}
+@keyframes sp-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sp-up{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sp-load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="icon-512.png" alt=""><h2>ম্যাথ ধাপ ব্যাখ্যা</h2><p>প্রতিটি ধাপ, সহজ ভাষায়</p><div class="bar"><i></i></div></div>
 <main>
 <h1>🧮 ম্যাথ ধাপ ব্যাখ্যা</h1>
 <p class="sub">চ্যাপ্টার বেছে নাও, তারপর সমস্যা বেছে যেকোনো লাইনে ট্যাপ করে ব্যাখ্যা দেখো।</p>
 <div class="chapters" id="chapters"></div>
 <div class="tabs" id="tabs"></div>
-<div class="zoom">
-  <div class="zg"><span>গণিত</span><button class="zb" id="mzm" aria-label="গণিত ছোট">A−</button><button class="zb" id="mzp" aria-label="গণিত বড়">A+</button></div>
-  <div class="zg"><span>ব্যাখ্যা</span><button class="zb" id="wzm" aria-label="ব্যাখ্যা ছোট">A−</button><button class="zb" id="wzp" aria-label="ব্যাখ্যা বড়">A+</button></div>
-</div>
 <div class="controls">
   <div class="ctrl-group">
     <button class="ctrl-btn" id="openAll">সব ব্যাখ্যা খুলুন</button>
@@ -88,7 +112,7 @@ sub{font-size:0.72em;line-height:0}
 // ডেটা ফাইলের ঠিকানা: এখানে নিজের হোস্ট করা chapters.json-এর লিংক বসানো যাবে।
 // একই ফোল্ডারে থাকলে নিচেরটাই ঠিক আছে।
 var DATA_URL = "chapters.json";
-var CACHE_KEY = "mathsteps_data_v1";
+var CACHE_KEY = "mathsteps_data_v2";
 
 var $=function(i){return document.getElementById(i)};
 var chaptersEl=$("chapters"),tabs=$("tabs"),out=$("out"),statusEl=$("status");
@@ -105,9 +129,63 @@ function loadCache(){try{var s=localStorage.getItem(CACHE_KEY);return s?JSON.par
 function saveSel(){try{localStorage.setItem("mathsteps_sel",JSON.stringify([ci,pi]))}catch(e){}}
 function loadSel(){try{return JSON.parse(localStorage.getItem("mathsteps_sel"))||[0,0]}catch(e){return [0,0]}}
 
+function info(cls,badge,label,fill){
+  var box=mk("div","step info"),b=mk("button","row");
+  b.setAttribute("aria-expanded","false");
+  b.appendChild(mk("span","n "+cls,badge));
+  b.appendChild(mk("span","lbl",label));
+  b.appendChild(mk("span","chev","›"));
+  var w=mk("div","why");fill(w);
+  b.onclick=function(){
+    var o=box.classList.toggle("open");
+    b.setAttribute("aria-expanded",o);
+  };
+  box.appendChild(b);box.appendChild(w);out.appendChild(box);
+}
+function txt(w,cls,t){var e=mk("div",cls);e.appendChild(document.createTextNode(t));w.appendChild(e)}
+function fillSummary(w,sm){
+  if(typeof sm==="string"){txt(w,"",sm);return}
+  if(sm.steps&&sm.steps.length){
+    txt(w,"sm-h","ধাপগুলো এক নজরে");
+    var ol=mk("ol");
+    sm.steps.forEach(function(t){var li=mk("li");li.appendChild(document.createTextNode(t));ol.appendChild(li)});
+    w.appendChild(ol);
+  }
+  if(sm.method){txt(w,"sm-h","পদ্ধতি");txt(w,"",sm.method)}
+  if(sm.similar&&sm.similar.length){
+    txt(w,"sm-h","একই ধরনের সমস্যা");
+    var ul=mk("ul");
+    sm.similar.forEach(function(x){var li=mk("li");li.appendChild(document.createTextNode(x.label+": "+x.note));ul.appendChild(li)});
+    w.appendChild(ul);
+  }
+  if(sm.tip){txt(w,"sm-h","সতর্কতা");txt(w,"",sm.tip)}
+}
 function renderProblem(p){
   out.innerHTML="";
   out.appendChild(mk("div","title",p.title));
+  var plan=p.plan||(p.summary&&p.summary.steps)||[];
+  if(p.explain||plan.length){
+    info("q","?","প্রশ্নের ব্যাখ্যা ও ধাপ",function(w){
+      if(p.explain){var a=mk("div");a.innerHTML=p.explain;w.appendChild(a)}
+      if(plan.length){
+        txt(w,"sm-h","কাজ হবে এই ধাপে");
+        var ol=mk("ol");
+        plan.forEach(function(t){var li=mk("li");li.appendChild(document.createTextNode(t));ol.appendChild(li)});
+        w.appendChild(ol);
+      }
+      txt(w,"hint","না বুঝলে নিচের যেকোনো ধাপে ট্যাপ করে একটু সামনের ব্যাখ্যা দেখো।");
+    });
+  }
+  if(p.symbols&&p.symbols.length){
+    info("sy","অ","অক্ষর পরিচিতি",function(w){
+      p.symbols.forEach(function(x){
+        var r=mk("div","sy-row");
+        r.appendChild(mk("span","sy-s",x.s));
+        r.appendChild(mk("span","sy-m",x.m));
+        w.appendChild(r);
+      });
+    });
+  }
   p.steps.forEach(function(s,i){
     var box=mk("div","step"),b=mk("button","row");
     b.setAttribute("aria-expanded","false");
@@ -116,41 +194,16 @@ function renderProblem(p){
     b.appendChild(mk("span","chev","›"));
     var w=mk("div","why");
     w.appendChild(mk("b",null,"ব্যাখ্যা: "));
-    w.appendChild(document.createTextNode(s.why));
+    w.appendChild(mk("span",null,s.why));
     b.onclick=function(){
       var o=box.classList.toggle("open");
       b.setAttribute("aria-expanded",o);
     };
     box.appendChild(b);box.appendChild(w);out.appendChild(box);
   });
-  renderSummary(p);
-}
-
-function tx(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e}
-function renderSummary(p){
-  var m=p.summary;if(!m)return;
-  var c=mk("div","sum");
-  c.appendChild(tx("h3",null,"ধাপের সারকথা"));
-  var ol=document.createElement("ol");
-  (m.steps||[]).forEach(function(s){ol.appendChild(tx("li",null,s))});
-  c.appendChild(ol);
-  c.appendChild(tx("h3",null,"এ ধরনের অঙ্ক করার নিয়ম"));
-  c.appendChild(tx("p",null,m.method||""));
-  if(m.similar&&m.similar.length){
-    c.appendChild(tx("h3",null,"মিল আছে যেগুলোর সঙ্গে"));
-    var ps=DATA.chapters[ci].problems;
-    m.similar.forEach(function(s){
-      var row=mk("div","sim"),idx=-1;
-      ps.forEach(function(q,k){if(q.label===s.label)idx=k});
-      var g=tx("button","go",s.label);
-      if(idx>=0)g.onclick=function(){pickProblem(idx)};
-      row.appendChild(g);
-      row.appendChild(document.createTextNode(s.note||""));
-      c.appendChild(row);
-    });
+  if(p.summary){
+    info("sm","স","সারসংক্ষেপ",function(w){fillSummary(w,p.summary)});
   }
-  if(m.tip){c.appendChild(tx("h3",null,"টিপ"));c.appendChild(tx("p",null,m.tip))}
-  out.appendChild(c);
 }
 
 function pickProblem(i){
@@ -204,40 +257,26 @@ function start(){
     });
 }
 
-var MZ=1,WZ=1;
-function applyZoom(){
-  document.documentElement.style.setProperty("--mz",MZ);
-  document.documentElement.style.setProperty("--wz",WZ);
-  try{localStorage.setItem("mathsteps_zoom",JSON.stringify([MZ,WZ]))}catch(e){}
-}
-function clampZ(v){v=Math.round(v*10)/10;return Math.max(0.6,Math.min(2.2,v))}
-(function(){try{var z=JSON.parse(localStorage.getItem("mathsteps_zoom"));if(z){MZ=clampZ(+z[0]||1);WZ=clampZ(+z[1]||1)}}catch(e){}applyZoom()})();
-$("mzm").onclick=function(){MZ=clampZ(MZ-0.1);applyZoom()};
-$("mzp").onclick=function(){MZ=clampZ(MZ+0.1);applyZoom()};
-$("wzm").onclick=function(){WZ=clampZ(WZ-0.1);applyZoom()};
-$("wzp").onclick=function(){WZ=clampZ(WZ+0.1);applyZoom()};
-
 $("openAll").onclick=function(){
-  document.querySelectorAll(".step").forEach(function(el){
+  document.querySelectorAll(".step:not(.info)").forEach(function(el){
     el.classList.add("open");el.querySelector(".row").setAttribute("aria-expanded","true");
   });
 };
 $("closeAll").onclick=function(){
-  document.querySelectorAll(".step").forEach(function(el){
+  document.querySelectorAll(".step:not(.info)").forEach(function(el){
     el.classList.remove("open");el.querySelector(".row").setAttribute("aria-expanded","false");
   });
 };
 $("prevBtn").onclick=function(){pickProblem(pi-1)};
 $("nextBtn").onclick=function(){pickProblem(pi+1)};
 
-// অফলাইন সাপোর্ট: পেজ ও ডেটা ফোনে সেভ করে রাখে (sw.js)
-if("serviceWorker" in navigator){
-  window.addEventListener("load",function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
-  });
-}
-
 start();
+
+// ওপেনিং স্ক্রিন সরানো: ডেটা এলে বা সর্বোচ্চ ৩ সেকেন্ড পর
+(function(){var t0=Date.now(),sp=document.getElementById("splash"),done=false;
+function hide(){if(done)return;done=true;var w=Math.max(0,1100-(Date.now()-t0));setTimeout(function(){sp.classList.add("hide");setTimeout(function(){sp.remove()},600)},w)}
+setTimeout(hide,3000);
+try{new MutationObserver(function(){if(document.getElementById("out").children.length)hide()}).observe(document.getElementById("out"),{childList:true})}catch(e){}})();
 </script>
 </body>
 </html>
