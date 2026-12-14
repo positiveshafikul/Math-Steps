@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf8f4;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e5e1d8;--acc:#2f6fed;--accbg:#e8f0ff;--ok:#0f7b4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e5e1d8;--acc:#2f6fed;--accbg:#e8f0ff;--ok:#0f7b4f;--mz:1;--wz:1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--card:#1e2128;--ink:#e8eaf0;--mute:#9aa1ae;--line:#2d313b;--acc:#7aa5ff;--accbg:#22314f;--ok:#4ade80;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#15171c;--card:#1e2128;--ink:#e8eaf0;--mute:#9aa1ae;--line:#2d313b;--acc:#7aa5ff;--accbg:#22314f;--ok:#4ade80;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -28,21 +28,25 @@ h1{font-size:1.35rem;margin:4px 0 2px}
 .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;transition:all .15s}
 .tab:hover{border-color:var(--acc)}
 .tab.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:500}
-.title{font-weight:600;margin:6px 0 12px;font-size:1.05rem;line-height:1.6;background:var(--card);padding:12px 14px;border-radius:12px;border-left:4px solid var(--acc);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.title{font-weight:600;margin:6px 0 12px;font-size:calc(1.05rem * var(--wz));line-height:1.6;background:var(--card);padding:12px 14px;border-radius:12px;border-left:4px solid var(--acc);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .step{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
 .step.open{border-color:var(--acc)}
 .row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);font-size:.8rem;display:grid;place-items:center;font-weight:600}
-.m{line-height:1.7;font-size:1.1rem;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;padding:4px 0;min-width:0}
+.m{line-height:1.7;font-size:calc(1.1rem * var(--mz));font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;flex:1;padding:4px 0;min-width:0}
 .chev{color:var(--mute);transition:transform .2s;font-size:1.2rem}
 .step.open .chev{transform:rotate(90deg)}
-.why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:.95rem;border-top:1px dashed var(--line)}
+.why{display:none;padding:10px 14px 14px 52px;color:var(--ink);font-size:calc(.95rem * var(--wz));border-top:1px dashed var(--line)}
 .step.open .why{display:block}
 .why b{color:var(--acc)}
 .controls{display:flex;gap:8px;margin-bottom:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.ctrl-group{display:flex;gap:8px}
+.ctrl-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ctrl-btn{border:1px solid var(--line);background:var(--card);color:var(--mute);padding:5px 12px;border-radius:8px;font:inherit;font-size:.82rem;cursor:pointer}
 .ctrl-btn:hover{color:var(--ink);border-color:var(--acc)}
+.zoom-grp{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 6px;font-size:.8rem;color:var(--mute)}
+.zoom-lbl{padding:0 2px;font-weight:500}
+.zoom-btn{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;padding:3px 6px;border-radius:6px;cursor:pointer;line-height:1}
+.zoom-btn:hover{background:var(--accbg);color:var(--acc)}
 
 /* বইয়ের মতো লব-হর ভগ্নাংশ স্টাইল */
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:0.88em;line-height:1.15}
@@ -58,7 +62,7 @@ sub{font-size:0.72em;line-height:0}
 .note{color:var(--mute);font-size:.85rem;margin:8px 0}
 .err{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
 
-.info .lbl{flex:1;font-weight:600;font-size:1rem}
+.info .lbl{flex:1;font-weight:600;font-size:calc(1rem * var(--wz))}
 .info .n.q{background:#fff3d6;color:#a86a00}
 .info .n.sy{background:#e6f6ec;color:var(--ok)}
 .info .n.sm{background:#efe7ff;color:#6a3fc2}
@@ -67,7 +71,7 @@ sub{font-size:0.72em;line-height:0}
 .info.step.open{border-style:solid}
 .sy-row{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dotted var(--line)}
 .sy-row:last-child{border-bottom:0}
-.sy-s{flex:none;min-width:84px;max-width:42%;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.05rem;color:var(--acc);font-weight:600}
+.sy-s{flex:none;min-width:84px;max-width:42%;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:calc(1.05rem * var(--mz));color:var(--acc);font-weight:600}
 .sy-m{flex:1;min-width:0}
 .sm-h{font-weight:600;color:var(--acc);margin:10px 0 4px}
 .sm-h:first-child{margin-top:0}
@@ -99,6 +103,16 @@ sub{font-size:0.72em;line-height:0}
   <div class="ctrl-group">
     <button class="ctrl-btn" id="openAll">সব ব্যাখ্যা খুলুন</button>
     <button class="ctrl-btn" id="closeAll">সব বন্ধ করুন</button>
+    <span class="zoom-grp" title="গণিতের অক্ষর ছোট-বড় করুন">
+      <span class="zoom-lbl">গণিত</span>
+      <button type="button" class="zoom-btn" id="mathDec" aria-label="গণিত ছোট করুন">A−</button>
+      <button type="button" class="zoom-btn" id="mathInc" aria-label="গণিত বড় করুন">A+</button>
+    </span>
+    <span class="zoom-grp" title="ব্যাখ্যার অক্ষর ছোট-বড় করুন">
+      <span class="zoom-lbl">ব্যাখ্যা</span>
+      <button type="button" class="zoom-btn" id="whyDec" aria-label="ব্যাখ্যা ছোট করুন">A−</button>
+      <button type="button" class="zoom-btn" id="whyInc" aria-label="ব্যাখ্যা বড় করুন">A+</button>
+    </span>
   </div>
   <div class="ctrl-group">
     <button class="ctrl-btn" id="prevBtn">← আগের</button>
@@ -113,10 +127,31 @@ sub{font-size:0.72em;line-height:0}
 // একই ফোল্ডারে থাকলে নিচেরটাই ঠিক আছে।
 var DATA_URL = "chapters.json";
 var CACHE_KEY = "mathsteps_data_v2";
+var ZOOM_KEY = "mathsteps_zoom_v1";
 
 var $=function(i){return document.getElementById(i)};
 var chaptersEl=$("chapters"),tabs=$("tabs"),out=$("out"),statusEl=$("status");
 var DATA=null,ci=0,pi=0;
+var zoom={m:1,w:1};
+
+function loadZoom(){
+  try{
+    var z=JSON.parse(localStorage.getItem(ZOOM_KEY));
+    if(z&&typeof z.m==="number")zoom.m=Math.min(1.6,Math.max(0.8,z.m));
+    if(z&&typeof z.w==="number")zoom.w=Math.min(1.5,Math.max(0.8,z.w));
+  }catch(e){}
+  applyZoom();
+}
+function applyZoom(){
+  document.documentElement.style.setProperty("--mz",zoom.m);
+  document.documentElement.style.setProperty("--wz",zoom.w);
+  try{localStorage.setItem(ZOOM_KEY,JSON.stringify(zoom))}catch(e){}
+}
+function stepZoom(key,delta){
+  var minV=0.8,maxV=key==="m"?1.6:1.5;
+  zoom[key]=Math.round(Math.min(maxV,Math.max(minV,zoom[key]+delta))*10)/10;
+  applyZoom();
+}
 
 function mk(tag,cls,html){
   var e=document.createElement(tag);
@@ -256,6 +291,12 @@ function start(){
       else{out.innerHTML='<div class="err">ডেটা লোড হয়নি। ইন্টারনেট চালু করে আবার খুলুন।</div>'}
     });
 }
+
+loadZoom();
+$("mathDec").onclick=function(){stepZoom("m",-0.1)};
+$("mathInc").onclick=function(){stepZoom("m",0.1)};
+$("whyDec").onclick=function(){stepZoom("w",-0.1)};
+$("whyInc").onclick=function(){stepZoom("w",0.1)};
 
 $("openAll").onclick=function(){
   document.querySelectorAll(".step:not(.info)").forEach(function(el){
