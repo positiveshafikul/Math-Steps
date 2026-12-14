@@ -8,7 +8,7 @@
       "problems": [
         {
           "label": "বেসিক",
-          "title": "বেসিক: অন্তরক সমীকরণ গঠনের আগে যা জানা দরকার। (সমস্যার ব্যাখ্যায় [বেসিক-২] ইত্যাদি লেখা থাকবে)",
+          "title": "বেসিক: অন্তরক সমীকরণ গঠনের আগে যা জানা দরকার। (সমস্যার ব্যাখ্যায় [বেসিক-১], [বেসিক-২] ইত্যাদি লেখা থাকবে)",
           "steps": [
             {
               "math": "<span class=\"frac\"><span class=\"top\">d<sup>2</sup>y</span><span class=\"bot\">dx<sup>2</sup></span></span> + (<span class=\"frac\"><span class=\"top\">dy</span><span class=\"bot\">dx</span></span>)<sup>3</sup> = 0<br>⇒ ক্রম 2, মাত্রা 1",
